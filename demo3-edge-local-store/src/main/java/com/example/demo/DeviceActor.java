@@ -29,7 +29,7 @@ public class DeviceActor extends AbstractBehavior<Protocol.DeviceCommand> {
     }
 
     private Behavior<Protocol.DeviceCommand> onRunTask(Protocol.RunTask command) {
-        getContext().getLog().info("[Device:{}] 車両内処理開始: jobId={}, payload={}", deviceId, command.jobId(), command.payload());
+        getContext().getLog().info("[Device:{}] 機器内処理開始: jobId={}, payload={}", deviceId, command.jobId(), command.payload());
         getContext().scheduleOnce(
                 Duration.ofMillis(700),
                 getContext().getSelf(),

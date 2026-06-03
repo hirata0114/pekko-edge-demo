@@ -1,12 +1,12 @@
 # Demo3 Edge Local Store
 
-Cloud heavyからEdge heavyへ寄せるために、**車両内Edgeが自律的に処理し、結果をLocal Outboxに保存してからCloudへ同期する** サンプルです。
+中央集権型から分散自律型へ寄せるために、**機器内Edgeが自律的に処理し、結果をLocal Outboxに保存してからCloudへ同期する** サンプルです。
 
 ---
 
 ## このデモの位置づけ
 
-このdemo3では、Edge複数台クラスタではなく、**車両ごとに独立したEdgeが1台ずつ動く構成**を想定します。
+このdemo3では、Edge複数台クラスタではなく、**機器ごとに独立したEdgeが1台ずつ動く構成**を想定します。
 
 ```text
 Cloud
@@ -15,10 +15,10 @@ Cloud
   └─ Vehicle C の Edge
 ```
 
-Edge同士が協調して1つの処理を分散実行するのではなく、各車両のEdgeが自分の車両内だけで処理します。
+Edge同士が協調して1つの処理を分散実行するのではなく、各機器のEdgeが自分の機器内だけで処理します。
 
 ```text
-車両内Edge
+機器内Edge
   ├─ EdgeNode
   ├─ JobActor
   ├─ DeviceActor
@@ -58,7 +58,7 @@ JobActor を起動
   ↓
 JobActor が RUNNING を保存
   ↓
-DeviceActor が車両内処理を実行
+DeviceActor が機器内処理を実行
   ↓
 JobActor が COMPLETED を保存
   ↓
@@ -147,7 +147,7 @@ status    timestamp    jobId    deviceId    resultText
 - Cloudへ即時送信できなくても、Outboxに結果を残せる
 - CloudSyncActorが同期責務を分離している
 - JobActorが1ジョブのライフサイクルを担当している
-- DeviceActorは車両内デバイス処理だけを担当している
+- DeviceActorは機器内デバイス処理だけを担当している
 
 ---
 

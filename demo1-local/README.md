@@ -1,6 +1,6 @@
 # Demo1 Local
 
-Cloud heavyからEdge heavyへ寄せるための、Apache Pekko Typed Actor最小サンプル。
+中央集権型から分散自律型へ寄せるための、Apache Pekko Typed Actor最小サンプル。
 
 ---
 

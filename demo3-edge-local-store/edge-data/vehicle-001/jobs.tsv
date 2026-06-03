@@ -1,0 +1,9 @@
+2026-06-03T15:05:05.740992042Z	job-001	camera-front	QUEUED	画像解析
+2026-06-03T15:05:05.777425125Z	job-002	lidar-main	QUEUED	点群前処理
+2026-06-03T15:05:05.780035200Z	job-001	camera-front	RUNNING	画像解析
+2026-06-03T15:05:05.790274048Z	job-003	camera-front	QUEUED	異常検知
+2026-06-03T15:05:05.803365174Z	job-002	lidar-main	RUNNING	点群前処理
+2026-06-03T15:05:05.817710178Z	job-003	camera-front	RUNNING	異常検知
+2026-06-03T15:05:06.547332445Z	job-001	camera-front	COMPLETED	device=camera-front processed payload='画像解析'
+2026-06-03T15:05:06.553274088Z	job-003	camera-front	COMPLETED	device=camera-front processed payload='異常検知'
+2026-06-03T15:05:06.570547619Z	job-002	lidar-main	COMPLETED	device=lidar-main processed payload='点群前処理'

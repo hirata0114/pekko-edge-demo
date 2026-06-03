@@ -1,6 +1,6 @@
 # Pekko Edge Remote Demo
 
-Cloud heavy から Edge heavy へ寄せるための、Apache Pekko Typed Actor サンプルです。
+中央集権型 から 分散自律型 へ寄せるための、Apache Pekko Typed Actor サンプルです。
 
 この版では、前回の単一JVM版から一歩進めて、**Cloud と EdgeNode を別Javaプロセス**として起動します。
 

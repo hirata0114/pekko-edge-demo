@@ -1,0 +1,3 @@
+SENT	2026-06-03T15:05:06.550333673Z	job-001	camera-front	device=camera-front processed payload='画像解析'
+SENT	2026-06-03T15:05:06.567724053Z	job-003	camera-front	device=camera-front processed payload='異常検知'
+SENT	2026-06-03T15:05:06.579685425Z	job-002	lidar-main	device=lidar-main processed payload='点群前処理'
