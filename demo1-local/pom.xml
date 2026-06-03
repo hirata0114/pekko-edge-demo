@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>com.example</groupId>
-  <artifactId>pekko-edge-demo</artifactId>
+  <artifactId>demo1-local</artifactId>
   <version>1.0.0</version>
 
   <properties>
