@@ -369,17 +369,15 @@ JavaScriptは基本的に
 ## 基本イメージ
 
 ```text
-+------------+
-| Call Stack |
-+------------+
-      |
-      v
-+------------+
-| Task Queue |
-+------------+
-      ^
-      |
- Event Loop
+Call Stack
+   |
+   | 空いたら取り出す
+   v
+Event Loop
+   |
+   | 次の処理を渡す
+   v
+Task Queue
 ```
 
 ## もう少し具体的に
@@ -564,9 +562,13 @@ CompletableFuture
 より図っぽく書くとこうなる。
 
 ```text
-+--------+    +--------+    +--------+
-| AsyncA | -> | StepB  | -> | StepC  |
-+--------+    +--------+    +--------+
+AsyncA
+  |
+  v
+StepB
+  |
+  v
+StepC
 ```
 
 ## 普通の `Future` との違い
@@ -633,12 +635,15 @@ device.process();
 図で見る:
 
 ```text
-Caller                 Device
-  |                      |
-  |--- process() ------> |
-  |      待つ             | 処理する
-  |      待つ             |
-  | <---- return ------- |
+Caller
+  |
+  | process()
+  v
+Device
+  |
+  | 処理する
+  v
+return
 ```
 
 これは同期である。
@@ -666,13 +671,19 @@ device.tell(message);
 図で見る:
 
 ```text
-Caller                   DeviceActor
-  |                          |
-  |--- tell(message) ----->  |  Mailboxへ入る
-  |                          |
-  | すぐ戻る                  |
-  v                          |
-次の処理                     | 後で処理する
+Caller
+  |
+  | tell(message)
+  v
+DeviceActor の Mailbox
+
+Caller はすぐ戻る
+  |
+  v
+次の処理
+
+あとで:
+  Mailbox から DeviceActor が処理する
 ```
 
 ここがActorモデルの重要な差である。
@@ -694,14 +705,10 @@ Actorが非同期で動ける理由の中心にあるのが `Mailbox` である�
 Message
    |
    v
-+---------+
-| Mailbox |
-+---------+
+Mailbox
    |
    v
-+-------+
-| Actor |
-+-------+
+Actor
 ```
 
 送ったメッセージはすぐにActor本体を呼ぶのではなく、まずMailboxに入る。
@@ -717,9 +724,15 @@ Message
 ## イメージ
 
 ```text
-CloudActor ----\
-EdgeActor  -----+--> Mailbox --> DeviceActor
-JobActor   ----/
+CloudActor から送れる
+EdgeActor から送れる
+JobActor から送れる
+        |
+        v
+      Mailbox
+        |
+        v
+    DeviceActor
 ```
 
 複数の送信元があっても、まずMailboxに集めてから処理できる。
@@ -797,9 +810,19 @@ CloudSyncActor へ message
 ## 図で見る
 
 ```text
-+----------+    msg    +----------+    msg    +-------------+    msg    +----------------+
-| EdgeNode | ------->  | JobActor | ------->  | DeviceActor | ------->  | CloudSyncActor |
-+----------+           +----------+           +-------------+           +----------------+
+EdgeNode
+  |
+  | msg
+  v
+JobActor
+  |
+  | msg
+  v
+DeviceActor
+  |
+  | msg
+  v
+CloudSyncActor
 ```
 
 そのため、

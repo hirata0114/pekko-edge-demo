@@ -38,12 +38,14 @@ service.process();
 Actorモデルでは、相手に対して「この仕事をお願いします」というメッセージを送る。
 
 ```text
-+-----------+        RunTask        +-----------+
-| Actor A   | -------------------> | Actor B   |
-+-----------+                      +-----------+
-                                         |
-                                         v
-                                      処理する
+Actor A
+  |
+  | RunTask
+  v
+Actor B
+  |
+  v
+処理する
 ```
 
 ## ひとことで言うと
@@ -222,9 +224,13 @@ Retry   ->| retry            | -> RUNNING
 MailboxはActor専用の受信キューである。
 
 ```text
-+---------+     +-----------+     +-----------+
-| Message | --> | Mailbox   | --> | Actor     |
-+---------+     +-----------+     +-----------+
+Message
+  |
+  v
+Mailbox
+  |
+  v
+Actor
 ```
 
 メッセージはまずMailboxに入り、Actorはそこから1件ずつ取り出して処理する。
@@ -427,14 +433,14 @@ ActorRef にメッセージを送る
 ## 図で見る
 
 ```text
-+-------------+        send(message)       +----------------------+
-| CloudActor  | -------------------------> | ActorRef<DeviceCmd>  |
-+-------------+                            +----------------------+
-                                                      |
-                                                      v
-                                                +-----------+
-                                                | DeviceActor|
-                                                +-----------+
+CloudActor
+  |
+  | send(message)
+  v
+ActorRef<DeviceCmd>
+  |
+  v
+DeviceActor
 ```
 
 ## ActorRefがある意味
@@ -452,9 +458,15 @@ Actorの実体を隠せる
 demo1では、次のような流れでActorが分担している。
 
 ```text
-+------------+     指示      +---------------+     実行      +-------------+
-| CloudActor | -----------> | EdgeNodeActor | -----------> | DeviceActor |
-+------------+              +---------------+              +-------------+
+CloudActor
+  |
+  | 指示
+  v
+EdgeNodeActor
+  |
+  | 実行
+  v
+DeviceActor
 ```
 
 ## 役割
@@ -493,14 +505,18 @@ DeviceActor   = 作業担当
 demo3では責務がさらに分かれている。
 
 ```text
-+----------+
-| EdgeNode |
-+----------+
-     |
-     v
-+------------+     実行依頼     +-------------+     同期依頼     +----------------+
-| JobActor   | ---------------> | DeviceActor | ---------------> | CloudSyncActor |
-+------------+                  +-------------+                  +----------------+
+EdgeNode
+  |
+  v
+JobActor
+  |
+  | 実行依頼
+  v
+DeviceActor
+  |
+  | 同期依頼
+  v
+CloudSyncActor
 ```
 
 ## 役割
@@ -606,18 +622,17 @@ EverythingActor
 車載Edgeでは、たとえば次のように責務を分けられる。
 
 ```text
-          +--------------+
-          | VehicleActor |
-          +--------------+
-            |          |
-            |          |
-            v          v
-   +-------------+   +----------------+
-   | SensorActor |   | CloudSyncActor |
-   +-------------+   +----------------+
-        |                  |
-        v                  v
-   センサー処理         クラウド同期
+VehicleActor
+  |
+  +--> SensorActor
+  |      |
+  |      v
+  |   センサー処理
+  |
+  +--> CloudSyncActor
+         |
+         v
+      クラウド同期
 ```
 
 ## 例
